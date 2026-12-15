@@ -1,0 +1,59 @@
+============================================================
+           EMPLOYEE ATTRITION - DATA QUALITY REPORT
+============================================================
+
+1. RECORD SUMMARY
+   - Initial Row Count          : 1470
+   - Final Cleaned Row Count    : 1470
+   - Exact Duplicate Rows       : 0
+   - Duplicate Employee IDs     : 0
+   - Attrition = Yes            : 237
+   - Attrition = No             : 1233
+   - Overall Attrition Rate (%) : 16.12%
+
+2. MISSING VALUE AUDIT (BEFORE vs AFTER CLEANING)
+   - EmployeeNumber            : Before=0, After=0
+   - Age                       : Before=0, After=0
+   - Gender                    : Before=0, After=0
+   - Department                : Before=0, After=0
+   - JobRole                   : Before=0, After=0
+   - Attrition                 : Before=0, After=0
+   - MonthlyIncome             : Before=0, After=0
+   - YearsAtCompany            : Before=0, After=0
+   - OverTime                  : Before=0, After=0
+   - JobSatisfaction           : Before=0, After=0
+   - WorkLifeBalance           : Before=0, After=0
+   - Education                 : Before=0, After=0
+   - TotalWorkingYears         : Before=0, After=0
+   - YearsSinceLastPromotion   : Before=0, After=0
+
+3. MISSING TENURE HANDLING POLICY
+   - Policy               : Flagged missing/negative YearsAtCompany in TenureMissingFlag and imputed with the median of valid YearsAtCompany values.
+   - Missing/Invalid Found: 0
+   - Imputation Value     : 5.00 years
+
+4. SALARY OUTLIER DETECTION (IQR METHOD - RETAINED, NOT REMOVED)
+   - Q1 (25th Percentile) : 2911.00
+   - Q3 (75th Percentile) : 8379.00
+   - IQR (Q3 - Q1)        : 5468.00
+   - Lower Fence          : -5291.00
+   - Upper Fence          : 16581.00
+   - Outliers Flagged     : 114 (kept in dataset with SalaryOutlierFlag=1)
+
+5. FEATURE BOUNDARIES
+   - TenureGroup:
+       * 0-2 Years  : YearsAtCompany <= 2
+       * 3-5 Years  : 2 < YearsAtCompany <= 5
+       * 6-10 Years : 5 < YearsAtCompany <= 10
+       * 10+ Years  : YearsAtCompany > 10
+   - SalaryBand (MonthlyIncome):
+       * Low (<3,000)         : MonthlyIncome < 3000
+       * Medium (3,000-6,000) : 3000 <= MonthlyIncome <= 6000
+       * High (6,001-10,000)  : 6000 < MonthlyIncome <= 10000
+       * Very High (>10,000)  : MonthlyIncome > 10000
+
+6. DEPARTMENT HEADCOUNT BREAKDOWN
+   - Human Resources           : 63
+   - Research & Development    : 961
+   - Sales                     : 446
+============================================================
